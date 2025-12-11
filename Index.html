@@ -1,1 +1,22 @@
-<head></head>
+// Chatbot simples em HTML + JS com tema escuro // Este é o esqueleto do projeto
+
+const chatLog = document.getElementById('chat-log'); const input = document.getElementById('chat-input');
+
+function addMessage(sender, text) { const msg = document.createElement('div'); msg.className = sender; msg.innerText = text; chatLog.appendChild(msg); chatLog.scrollTop = chatLog.scrollHeight; }
+
+function botReply(userText) { // Resposta super simples return "Você disse: " + userText; }
+
+input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const text = input.value.trim(); if (text.length === 0) return; addMessage('user', text); input.value = '';
+
+const reply = botReply(text);
+setTimeout(() => addMessage('bot', reply), 400);
+
+} });
+
+// HTML sugerido: /*
+
+<body style="background:#0a0a0a;color:white;font-family:sans-serif;display:flex;flex-direction:column;height:100vh;">
+  <div id="chat-log" style="flex:1;overflow-y:auto;padding:10px;"></div>
+  <input id="chat-input" placeholder="Fala comigo..." style="padding:15px;border:none;outline:none;background:#111;color:white;"/>
+</body>
+*/
